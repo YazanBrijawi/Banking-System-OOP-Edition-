@@ -3,6 +3,7 @@
 #include "clsScreen.h"
 #include "clsInputValidate.h"
 #include "clsCurrenciesList.h"
+#include "clsFindCurrency.h"
 using namespace std;
 void ShowCurrencyExchangeMenu();
 class clsCurrencyExchangeScreen : protected clsScreen
@@ -32,6 +33,7 @@ private:
 
     static void _ShowFindCurrenciesScreen()
     {
+        clsFindCurrency::ShowFindCurrency();
     }
 
     static void _ShowUpdateRateScreen()
@@ -49,7 +51,7 @@ private:
         ShowCurrencyExchangeMenu();
     }
 
-    static void _PerfromMainMenuOption(EnCurrencyExchange MainMenuOption)
+    static void _PerfromCurrencyExchangeOption(EnCurrencyExchange MainMenuOption)
     {
         switch (MainMenuOption)
         {
@@ -100,6 +102,6 @@ public:
         cout << setw(37) << left << "" << "\t[5] Main Menu.\n";
         cout << setw(37) << left << "" << "===========================================\n";
 
-        _PerfromMainMenuOption((EnCurrencyExchange)_ReadCurrencyExchangeOption());
+        _PerfromCurrencyExchangeOption((EnCurrencyExchange)_ReadCurrencyExchangeOption());
     }
 };
