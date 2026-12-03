@@ -4,6 +4,7 @@
 #include "clsInputValidate.h"
 #include "clsCurrenciesList.h"
 #include "clsFindCurrency.h"
+#include "clsUpdateRate.h"
 using namespace std;
 void ShowCurrencyExchangeMenu();
 class clsCurrencyExchangeScreen : protected clsScreen
@@ -38,6 +39,7 @@ private:
 
     static void _ShowUpdateRateScreen()
     {
+        clsUpdateRate::ShowUpdateCurrencyRateScreen();
     }
 
     static void _ShowCurrencyCalculatorScreen()
