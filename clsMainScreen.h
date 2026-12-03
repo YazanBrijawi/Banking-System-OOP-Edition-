@@ -11,8 +11,7 @@
 #include "clsUserMenuScreen.h"
 #include "clsGlobal.h"
 #include "clsLoginRegisterScreen.h"
-
-
+#include "clsCurrencyExchangeScreen.h"
 using namespace std;
 
 class clsMainScreen : protected clsScreen
@@ -29,13 +28,14 @@ private:
         eShowTransactionsMenu = 6,
         eManageUsers = 7,
         eLoginRegister = 8,
-        eExit = 9
+        eCurrencys = 9,
+        eExit = 10
     };
 
     static short _ReadMainMenuOption()
     {
-        cout << setw(37) << left << "" << "Choose what do you want to do? [1 to 9]? ";
-        short Choice = clsInputValidate::ReadIntNumberBetween(1, 9, "Enter Number between 1 to 9? ");
+        cout << setw(37) << left << "" << "Choose what do you want to do? [1 to 10]? ";
+        short Choice = clsInputValidate::ReadIntNumberBetween(1, 10, "Enter Number between 1 to 10? ");
         return Choice;
     }
 
@@ -50,6 +50,11 @@ private:
     static void _ShowAllClientsScreen()
     {
         clsClientScreenList::ShowClientsList();
+    }
+
+    static void _ShowCurrencsScreen()
+    {
+        clsCurrencyExchangeScreen::ShowCurrencyExchangeMenu();
     }
 
     static void _ShowAddNewClientsScreen()
@@ -105,6 +110,12 @@ private:
         case enMainMenuOptions::eAddNewClient:
             system("cls");
             _ShowAddNewClientsScreen();
+            _GoBackToMainMenu();
+            break;
+
+        case enMainMenuOptions::eCurrencys:
+            system("cls");
+            _ShowCurrencsScreen();
             _GoBackToMainMenu();
             break;
 
@@ -168,7 +179,8 @@ public:
         cout << setw(37) << left << "" << "\t[6] Transactions.\n";
         cout << setw(37) << left << "" << "\t[7] Manage Users.\n";
         cout << setw(37) << left << "" << "\t[8] Login Register\n";
-        cout << setw(37) << left << "" << "\t[9] Logout.\n";
+        cout << setw(37) << left << "" << "\t[9] Currency Exchange.\n";
+        cout << setw(37) << left << "" << "\t[10] Logout.\n";
         cout << setw(37) << left << "" << "===========================================\n";
 
         _PerfromMainMenuOption((enMainMenuOptions)_ReadMainMenuOption());
