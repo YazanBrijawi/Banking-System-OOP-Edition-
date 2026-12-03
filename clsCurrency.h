@@ -15,7 +15,7 @@ private:
     string _Country;
     string _CurrencyCode;
     string _CurrencyName;
-    float _Rate;
+    double _Rate;
 
     static clsCurrency _ConvertLinetoCurrencyObject(string Line, string Separator = "#//#")
     {
@@ -130,7 +130,7 @@ private:
     }
 
 public:
-    clsCurrency(enMode Mode, string Country, string CurrencyCode, string CurrencyName, float Rate)
+    clsCurrency(enMode Mode, string Country, string CurrencyCode, string CurrencyName, double Rate)
     {
         _Mode = Mode;
         _Country = Country;
@@ -152,11 +152,11 @@ public:
         return _CurrencyName;
     }
 
-    float Rate()
+    double Rate()
     {
         return _Rate;
     }
-    void UpdateRate(float NewRate)
+    void UpdateRate(double NewRate)
     {
         _Rate = NewRate;
         _Update();
@@ -223,5 +223,20 @@ public:
     bool IsEmpty()
     {
         return (_Mode == enMode::EmptyMode);
+    }
+
+    double ConvertToUSD(double Amount)
+    {
+        return (double)(Amount / Rate());
+    }
+    double ConvertToOtherCurrency(double Amount, clsCurrency Currency2)
+    {
+        double AmountInUSD = ConvertToUSD(Amount);
+        if (Currency2.CurrencyCode() == "USD")
+        {
+            return AmountInUSD;
+        }
+
+        return (double)(AmountInUSD * Currency2.Rate());
     }
 };
