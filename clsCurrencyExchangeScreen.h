@@ -2,6 +2,7 @@
 #include <bits/stdc++.h>
 #include "clsScreen.h"
 #include "clsInputValidate.h"
+#include "clsCurrenciesList.h"
 using namespace std;
 void ShowCurrencyExchangeMenu();
 class clsCurrencyExchangeScreen : protected clsScreen
@@ -26,7 +27,7 @@ private:
 
     static void _ShowCurrenciesListScreen()
     {
-        
+        clsCurrenciesScreenList::ShowCurrencysList();
     }
 
     static void _ShowFindCurrenciesScreen()
@@ -43,6 +44,8 @@ private:
 
     static void _GoBackToCurrencyExchangeMenu()
     {
+        cout << setw(37) << left << "" << "\n\tPress any key to go back to Currency Exchange...\n";
+        system("pause>0");
         ShowCurrencyExchangeMenu();
     }
 
